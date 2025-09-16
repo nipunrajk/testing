@@ -13,7 +13,6 @@
       <button @click="isModalVisible = true" class="add-user-btn">Add User (CSV)</button>
     </header>
 
-    <!-- CSV Upload Modal Component -->
     <CsvUploadModal
       :is-visible="isModalVisible"
       @close="isModalVisible = false"
@@ -71,17 +70,14 @@ export default {
     },
     async handleFileUpload(file) {
       try {
-        // Here you would typically send the file to your backend
-        console.log('Uploading file:', file.name);
+
         
-        // Simulate API call
         await new Promise(resolve => setTimeout(resolve, 1500));
         
-        // After successful upload
+
         this.$toast.success('Users uploaded successfully!');
         this.isModalVisible = false;
         
-        // Refresh the user list
         await this.fetchUsers();
       } catch (error) {
         console.error('Error uploading file:', error);
@@ -114,7 +110,6 @@ export default {
 </script>
 
 <style scoped>
-/* Base styles */
 header {
   display: flex;
   justify-content: space-between;
